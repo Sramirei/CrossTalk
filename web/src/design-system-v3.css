@@ -1,0 +1,470 @@
+/* =========================================================
+   CrossTalk Design System v3.0
+   Premium Cinema × Modern Minimalism
+   Motion Design Elite - GSAP Integration
+   ========================================================= */
+
+:root {
+  /* ============================================================
+     COLORES PRIMARIOS - PALETA PREMIUM
+     ============================================================ */
+
+  /* Primary - Naranja Cinematográfico */
+  --color-primary:       #FF6711;
+  --color-primary-dark:  #E55A0A;
+  --color-primary-light: #FF8C3A;
+  --color-primary-50:    #FFF5EC;
+  --color-primary-100:   #FFE8D6;
+  --color-primary-200:   #FFD1AD;
+  --color-primary-300:   #FFBA84;
+  --color-primary-400:   #FF8C3A;
+  --color-primary-500:   #FF6711;
+  --color-primary-600:   #E55A0A;
+  --color-primary-700:   #CC4D08;
+  --color-primary-800:   #B24007;
+  --color-primary-900:   #663F1A;
+
+  /* Secondary - Cyan Futurista */
+  --color-secondary:     #4FC8DC;
+  --color-secondary-dark: #3BA8BC;
+  --color-secondary-light: #7DDCE8;
+  --color-secondary-50:   #ECF9FC;
+  --color-secondary-100:  #D9F2F8;
+  --color-secondary-200:  #B3E5F0;
+  --color-secondary-300:  #8DD8E9;
+  --color-secondary-400:  #67CAE2;
+  --color-secondary-500:  #4FC8DC;
+  --color-secondary-600:  #3BA8BC;
+  --color-secondary-700:  #2E87A0;
+  --color-secondary-800:  #256784;
+  --color-secondary-900:  #1A3A47;
+
+  /* Accent - Verde Eléctrico */
+  --color-accent:        #00FF88;
+  --color-accent-dark:   #00CC6F;
+  --color-accent-light:  #33FFA3;
+  --color-accent-50:     #E6FFEF;
+  --color-accent-100:    #CCFFDF;
+  --color-accent-200:    #99FFBF;
+  --color-accent-300:    #66FF9F;
+  --color-accent-400:    #33FF88;
+  --color-accent-500:    #00FF88;
+  --color-accent-600:    #00CC6F;
+  --color-accent-700:    #009956;
+  --color-accent-800:    #00663D;
+  --color-accent-900:    #003D24;
+
+  /* ============================================================
+     FONDOS - DARK MODE PREMIUM
+     ============================================================ */
+
+  --bg-primary:          #0B0B0B;   /* Negro absoluto premium */
+  --bg-secondary:        #151515;   /* Gris muy oscuro */
+  --bg-tertiary:         #1A1A1A;   /* Gris oscuro */
+  --bg-surface:          #1A1A1A;   /* Surface principal */
+  --bg-surface-hover:    #242424;   /* Surface on hover */
+  --bg-surface-active:   #2A2A2A;   /* Surface active */
+
+  /* ============================================================
+     TEXTO - CONTRASTE MÁXIMO
+     ============================================================ */
+
+  --color-text:          #F5F5F5;   /* Texto primario máximo contraste */
+  --color-text-secondary: #D0D0D0;  /* Texto secundario */
+  --color-text-dim:      #A0A0A0;   /* Texto dimmed */
+  --color-text-muted:    #707070;   /* Texto muted */
+  --color-text-subtle:   #505050;   /* Texto muy dimmed */
+
+  /* ============================================================
+     BORDES & LÍNEAS
+     ============================================================ */
+
+  --color-border:        #2A2A2A;   /* Borde sutil */
+  --color-border-light:  #333333;   /* Borde visible */
+  --color-border-focus:  #4FC8DC;   /* Borde cyan en focus */
+  --color-border-error:  #FF4444;   /* Borde rojo error */
+
+  /* ============================================================
+     ESTADOS SEMÁNTICOS
+     ============================================================ */
+
+  --color-success:       #00FF88;   /* Verde eléctrico */
+  --color-warning:       #FFB800;   /* Naranja advertencia */
+  --color-error:         #FF4444;   /* Rojo error */
+  --color-info:          #4FC8DC;   /* Cyan info */
+
+  /* ============================================================
+     GRADIENTES
+     ============================================================ */
+
+  --gradient-primary:    linear-gradient(135deg, #FF6711, #FF8C3A);
+  --gradient-secondary:  linear-gradient(135deg, #4FC8DC, #00FF88);
+  --gradient-dark:       linear-gradient(135deg, #0B0B0B, #151515);
+  --gradient-glow:       radial-gradient(circle, rgba(255,103,17,0.3), transparent);
+
+  /* ============================================================
+     TIPOGRAFÍA
+     ============================================================ */
+
+  /* Familias de Fuentes */
+  --font-display:  'ARCHIVE', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:     'Garet Book', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:     'Menlo', 'Monaco', 'Courier New', monospace;
+
+  /* Tamaños (Scale) */
+  --text-xs:   11px;   /* Captions */
+  --text-sm:   13px;   /* Small */
+  --text-base: 15px;   /* Body mobile */
+  --text-md:   16px;   /* Body desktop */
+  --text-lg:   18px;   /* Large */
+  --text-xl:   20px;   /* XL */
+  --text-2xl:  24px;   /* 2XL */
+  --text-3xl:  32px;   /* 3XL */
+  --text-4xl:  40px;   /* 4XL */
+  --text-5xl:  48px;   /* 5XL */
+  --text-6xl:  56px;   /* 6XL */
+  --text-7xl:  64px;   /* 7XL Hero */
+  --text-8xl:  72px;   /* 8XL Mega */
+
+  /* Pesos */
+  --font-light:      300;
+  --font-regular:    400;
+  --font-medium:     500;
+  --font-semibold:   600;
+  --font-bold:       700;
+  --font-extrabold:  800;
+
+  /* Altura de Línea */
+  --leading-tight:   1.2;    /* Headings */
+  --leading-normal:  1.5;    /* Body */
+  --leading-relaxed: 1.75;   /* Relaxed */
+  --leading-loose:   2.0;    /* Captions */
+
+  /* ============================================================
+     ESPACIADO (Escala 4px)
+     ============================================================ */
+
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;      /* Estándar */
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;      /* Sección */
+  --space-16:  64px;      /* Sección grande */
+  --space-20:  80px;
+  --space-24:  96px;      /* Entre secciones */
+  --space-32:  128px;     /* Hero spacing */
+
+  /* ============================================================
+     BORDES & RADIOS
+     ============================================================ */
+
+  --radius-xs:    4px;
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+  --radius-xl:    24px;
+  --radius-2xl:   32px;
+  --radius-full:  9999px;
+
+  /* ============================================================
+     SOMBRAS & GLOW (Depth & Cinematography)
+     ============================================================ */
+
+  --shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:   0 4px 12px rgba(255, 103, 17, 0.15);    /* Naranja glow */
+  --shadow-md:   0 8px 24px rgba(79, 200, 220, 0.1);     /* Cyan glow */
+  --shadow-lg:   0 16px 40px rgba(255, 103, 17, 0.2);
+  --shadow-xl:   0 24px 64px rgba(0, 0, 0, 0.5);
+
+  --glow-primary:   0 0 20px rgba(255, 103, 17, 0.4);
+  --glow-secondary: 0 0 20px rgba(79, 200, 220, 0.3);
+  --glow-accent:    0 0 24px rgba(0, 255, 136, 0.4);
+
+  /* ============================================================
+     TRANSICIONES & ANIMACIONES
+     ============================================================ */
+
+  /* Duraciones */
+  --duration-fast:       150ms;   /* Micro-interactions */
+  --duration-base:       300ms;   /* Standard UI */
+  --duration-slow:       500ms;   /* Reveal animations */
+  --duration-cinematic:  800ms;   /* Storytelling */
+
+  /* Easing Functions */
+  --ease-out:     cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-circ:    cubic-bezier(0.075, 0.82, 0.165, 1);
+  --ease-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-custom:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Transiciones Estándar */
+  --transition-fast:     150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base:     300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:     500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-cinematic: 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* ============================================================
+     BLUR EFFECTS
+     ============================================================ */
+
+  --blur-xs:     4px;
+  --blur-sm:     8px;
+  --blur-md:     12px;
+  --blur-lg:     16px;
+
+  /* ============================================================
+     COMPONENTES PREDEFINIDOS
+     ============================================================ */
+
+  /* Button */
+  --btn-height:        40px;
+  --btn-height-sm:     32px;
+  --btn-height-lg:     48px;
+  --btn-padding:       12px 20px;
+  --btn-border-radius: var(--radius-lg);
+
+  /* Input */
+  --input-height:      48px;
+  --input-height-sm:   36px;
+  --input-padding:     12px 16px;
+  --input-border-radius: var(--radius-lg);
+
+  /* Card */
+  --card-padding:      20px;
+  --card-border-radius: var(--radius-xl);
+  --card-border-width: 1px;
+
+  /* ============================================================
+     CONFIGURACIÓN LAYOUT
+     ============================================================ */
+
+  --sidebar-width:   360px;
+  --header-height:   56px;
+  --input-min-height: 48px;
+  --input-max-height: 120px;
+  --message-max-width: min(70%, 600px);
+}
+
+/* ============================================================
+   RESET & BASE STYLES
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--color-text);
+  line-height: var(--leading-normal);
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* ============================================================
+   ANIMACIONES KEYFRAMES
+   ============================================================ */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp var(--transition-base) ease-out;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown var(--transition-base) ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--transition-base) ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+@media (max-width: 1536px) {
+  /* 2xl - Desktop grande */
+}
+
+@media (max-width: 1280px) {
+  /* xl - Desktop */
+}
+
+@media (max-width: 1024px) {
+  /* lg - Desktop pequeño */
+  --sidebar-width: 320px;
+}
+
+@media (max-width: 768px) {
+  /* md - Tablet */
+  --header-height: 52px;
+  --sidebar-width: 100%;
+  --text-base: 15px;
+}
+
+@media (max-width: 480px) {
+  /* sm - Mobile */
+  --sidebar-width: 100%;
+  --header-height: 48px;
+  --input-height: 44px;
+  --text-base: 14px;
+}
+
+/* ============================================================
+   SCROLLBAR STYLING (Webkit)
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-light);
+}
+
+/* ============================================================
+   FIREFOX SCROLLBAR
+   ============================================================ */
+
+* {
+  scrollbar-color: var(--color-border) var(--bg-primary);
+  scrollbar-width: thin;
+}

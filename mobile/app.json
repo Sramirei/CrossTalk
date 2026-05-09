@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "CrossTalk",
+    "slug": "crosstalk",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios":     { "supportsTablet": true, "bundleIdentifier": "com.crosstalk.app" },
+    "android": { "package": "com.crosstalk.app" },
+    "web":     { "bundler": "metro" },
+    "extra": {
+      "SUPABASE_URL":       "",
+      "SUPABASE_ANON_KEY":  "",
+      "APP_NAME":           "EvaluacionChat"
+    }
+  }
+}

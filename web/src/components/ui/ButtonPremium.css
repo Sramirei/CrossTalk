@@ -1,0 +1,240 @@
+/* ============================================================
+   BUTTON PREMIUM - Motion Design Edition
+   ============================================================ */
+
+.btn-premium {
+  --btn-gap: 8px;
+  --btn-padding: 12px 24px;
+  --btn-height: 40px;
+  --btn-radius: 12px;
+  --btn-duration: 300ms;
+  --btn-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  padding: var(--btn-padding);
+  height: var(--btn-height);
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--btn-duration) var(--btn-easing);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+
+  /* Haptic feedback visual */
+  &:active:not(.btn-disabled) {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   VARIANTES DE COLOR
+   ============================================================ */
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(255, 103, 17, 0.15);
+
+  &:hover:not(.btn-disabled) {
+    background: var(--color-primary-dark);
+    box-shadow: 0 8px 24px rgba(255, 103, 17, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &:active:not(.btn-disabled) {
+    box-shadow: 0 4px 12px rgba(255, 103, 17, 0.2);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  box-shadow: inset 0 0 0 1px var(--color-secondary);
+
+  &:hover:not(.btn-disabled) {
+    background: rgba(79, 200, 220, 0.1);
+    box-shadow: inset 0 0 0 1px var(--color-secondary),
+                0 0 20px rgba(79, 200, 220, 0.3);
+    color: var(--color-secondary-light);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: transparent;
+
+  &:hover:not(.btn-disabled) {
+    background: var(--bg-surface-hover);
+    color: var(--color-primary);
+  }
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #000;
+  border-color: var(--color-accent);
+  font-weight: 700;
+
+  &:hover:not(.btn-disabled) {
+    background: var(--color-accent-light);
+    box-shadow: 0 0 24px rgba(0, 255, 136, 0.4);
+    transform: translateY(-2px);
+  }
+}
+
+/* ============================================================
+   TAMAÑOS
+   ============================================================ */
+
+.btn-sm {
+  --btn-height: 32px;
+  --btn-padding: 8px 16px;
+  font-size: 13px;
+}
+
+.btn-md {
+  --btn-height: 40px;
+  --btn-padding: 12px 24px;
+  font-size: 15px;
+}
+
+.btn-lg {
+  --btn-height: 48px;
+  --btn-padding: 16px 32px;
+  font-size: 16px;
+}
+
+/* ============================================================
+   ESTADOS
+   ============================================================ */
+
+.btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-loading {
+  pointer-events: none;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ============================================================
+   ANIMACIONES INTERNAS
+   ============================================================ */
+
+.btn-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  transition: transform 300ms var(--ease-custom);
+  position: relative;
+  z-index: 1;
+}
+
+.btn-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   EFECTO MAGNÉTICO (Sigue cursor)
+   ============================================================ */
+
+.btn-premium {
+  --magnetic-distance: 60px;
+  --magnetic-range: 15px;
+}
+
+/* Ripple Effect en Click */
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.btn-primary:active::after {
+  animation: ripple 600ms ease-out;
+}
+
+@keyframes ripple {
+  to {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   DARK MODE OPTIMIZATIONS
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .btn-secondary {
+    &:hover:not(.btn-disabled) {
+      background: rgba(79, 200, 220, 0.08);
+    }
+  }
+
+  .btn-ghost {
+    &:hover:not(.btn-disabled) {
+      background: var(--bg-surface-hover);
+    }
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-premium {
+    transition: none;
+  }
+
+  .btn-inner {
+    transition: none;
+  }
+
+  .btn-primary:active::after {
+    animation: none;
+  }
+}
